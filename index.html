@@ -161,6 +161,37 @@
 
 <div class="gold-divider"></div>
 
+<!-- LEAD MAGNET (безплатен наръчник) -->
+<section id="leadmagnet">
+  <div class="lm-header reveal">
+    <div class="section-tag">Безплатно</div>
+    <h2>Започни от<br><em>собственото си лице</em></h2>
+  </div>
+  <div class="lm-panel reveal">
+    <div class="lm-body">
+      <div class="lm-kicker">PDF наръчник · 11 страници · 15 минути</div>
+      <h3>Познаваш ли <em>себе си?</em></h3>
+      <p>Кратък наръчник по себепознание, който ти показва трите зони в лицето — как мислиш, как чувстваш и как действаш. Прочиташ го и започваш да разбираш себе си.</p>
+      <ul class="lm-list">
+        <li>Трите зони в лицето</li>
+        <li>Дали има водеща при теб? Какво ли означава това?</li>
+        <li>Опознай себе си малко по-добре</li>
+      </ul>
+      <div class="lm-actions">
+        <a href="zoni-v-liceto.html" class="btn-primary">Вземи наръчника написан от мен</a>
+        <span class="lm-note">Безплатно.</span>
+      </div>
+    </div>
+    <figure class="lm-cover">
+      <img src="img/opt/naruchnik-korica.webp"
+           alt="Корица на безплатния наръчник „Познаваш ли себе си?“ от Елина Божимирова"
+           loading="lazy" width="1311" height="1853">
+    </figure>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
 <!-- TESTIMONIALS -->
 <section id="testimonials">
   <div class="testimonials-layout">
@@ -389,37 +420,6 @@
 
 <div class="gold-divider"></div>
 
-<!-- LEAD MAGNET (безплатен наръчник) -->
-<section id="leadmagnet">
-  <div class="lm-header reveal">
-    <div class="section-tag">Безплатно</div>
-    <h2>Започни от<br><em>собственото си лице</em></h2>
-  </div>
-  <div class="lm-panel reveal">
-    <div class="lm-body">
-      <div class="lm-kicker">PDF наръчник · 11 страници · 15 минути</div>
-      <h3>Познаваш ли <em>себе си?</em></h3>
-      <p>Кратък наръчник по себепознание, който ти показва трите зони в лицето — как мислиш, как чувстваш и как действаш. Прочиташ го и започваш да разбираш себе си.</p>
-      <ul class="lm-list">
-        <li>Трите зони в лицето</li>
-        <li>Дали има водеща при теб? Какво ли означава това?</li>
-        <li>Опознай себе си малко по-добре</li>
-      </ul>
-      <div class="lm-actions">
-        <a href="zoni-v-liceto.html" class="btn-primary">Вземи наръчника написан от мен</a>
-        <span class="lm-note">Безплатно.</span>
-      </div>
-    </div>
-    <figure class="lm-cover">
-      <img src="img/opt/naruchnik-korica.webp"
-           alt="Корица на безплатния наръчник „Познаваш ли себе си?“ от Елина Божимирова"
-           loading="lazy" width="1311" height="1853">
-    </figure>
-  </div>
-</section>
-
-<div class="gold-divider"></div>
-
 <!-- BLOG -->
 <section id="blog">
   <div class="blog-header reveal">
@@ -614,6 +614,64 @@
   </div>
 </footer>
 <!-- FOOTER:END -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     ПРАЗНИЧНА ОФЕРТА — прозорец, който се показва, когато посетителят стигне
+     до секция „Услуги“. Показва се веднъж на посещение и спира автоматично
+     след крайната дата (PROMO_END в скрипта най-долу).
+     За да го махнете: изтрийте този блок, стиловете „PROMO POPUP“ и скрипта „PROMO POPUP“.
+     ═══════════════════════════════════════════════════════════ -->
+<style>
+  /* PROMO POPUP */
+  .promo-overlay{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:rgba(26,22,18,0.55);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity 0.35s,visibility 0.35s}
+  .promo-overlay.open{opacity:1;visibility:visible}
+  .promo-box{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 2.4rem);overflow-y:auto;background:var(--bg);border:1px solid var(--border2);box-shadow:0 24px 60px rgba(26,22,18,0.28);padding:2.4rem 2.2rem 2rem;transform:translateY(18px);transition:transform 0.4s}
+  .promo-overlay.open .promo-box{transform:none}
+  .promo-box::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-rich),var(--gold))}
+  .promo-close{position:absolute;top:0.7rem;right:0.7rem;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.6rem;line-height:1;transition:color 0.2s}
+  .promo-close:hover,.promo-close:focus-visible{color:var(--ink)}
+  .promo-badge{display:inline-block;background:var(--teal);color:#fbf8f2;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:0.4rem 0.8rem;margin-bottom:1rem}
+  .promo-box h2{font-size:clamp(1.7rem,4.5vw,2.2rem);margin-bottom:0.9rem}
+  .promo-box h2 em{color:var(--gold)}
+  .promo-lead{color:var(--ink2);font-size:0.97rem;line-height:1.6;margin-bottom:1.2rem}
+  .promo-prices{list-style:none;margin:0 0 1.1rem;padding:0;border-top:1px solid var(--border)}
+  .promo-prices li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.93rem;color:var(--ink)}
+  .promo-prices .pp{white-space:nowrap}
+  .promo-prices del{color:var(--muted);font-size:0.85rem;margin-right:0.45rem}
+  .promo-prices b{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:600;color:var(--gold)}
+  .promo-perks{list-style:none;margin:0 0 1.2rem;padding:0;font-size:0.88rem;color:var(--ink2);line-height:1.5}
+  .promo-perks li{padding-left:1.4rem;position:relative;margin-bottom:0.3rem}
+  .promo-perks li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:600}
+  .promo-urgent{font-size:0.88rem;color:var(--teal);font-weight:500;margin-bottom:1.3rem}
+  .promo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+  .promo-later{background:none;border:none;cursor:pointer;font-family:"DM Sans",sans-serif;font-size:0.85rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:0.5rem 0}
+  .promo-later:hover{color:var(--ink)}
+  @media (max-width:520px){.promo-box{padding:2.2rem 1.3rem 1.6rem}.promo-actions .btn-primary{width:100%;text-align:center}}
+  @media (prefers-reduced-motion:reduce){.promo-overlay,.promo-box{transition:none}}
+</style>
+<div class="promo-overlay" id="promoPopup" aria-hidden="true">
+  <div class="promo-box" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+    <button type="button" class="promo-close" id="promoClose" aria-label="Затвори">&times;</button>
+    <div class="promo-badge">Празнична отстъпка −15% до 20.12.2026</div>
+    <h2 id="promoTitle">Подарък, който<br><em>никой друг не би се сетил</em></h2>
+    <p class="promo-lead">Тази година изненадайте любим човек с нещо истински лично — среща със собственото му лице. Ваучер за разчитане на лице с Елина разкрива характера, силните страни и онова, което прави човека неповторим. Подарък, за който се говори дълго след празниците.</p>
+    <ul class="promo-prices">
+      <li><span>Базов анализ</span><span class="pp"><del>35 €</del><b>29,75 €</b></span></li>
+      <li><span>Задълбочен анализ</span><span class="pp"><del>54 €</del><b>45,90 €</b></span></li>
+      <li><span>Анализ за двойки</span><span class="pp"><del>90 €</del><b>76,50 €</b></span></li>
+    </ul>
+    <ul class="promo-perks">
+      <li>Електронен ваучер до 24 часа — спасение и в последния момент</li>
+      <li>Валиден 6 месеца — получателят избира удобна дата</li>
+      <li>Онлайн през Zoom или на живо във Варна</li>
+    </ul>
+    <p class="promo-urgent">Отстъпката важи само до 20.12.2026 — поръчайте навреме за празниците.</p>
+    <div class="promo-actions">
+      <a href="uslugi-vaucher.html#options" class="btn-primary" id="promoCta">Избери ваучер с −15%</a>
+      <button type="button" class="promo-later" id="promoLater">Не сега</button>
+    </div>
+  </div>
+</div>
 
 <!-- Скрит фрейм — приема отговора на MailerLite (бюлетин), за да не се презарежда страницата -->
 <iframe name="ml-sink-nl" id="ml-sink-nl" style="display:none" title="MailerLite" aria-hidden="true"></iframe>
@@ -914,6 +972,59 @@
         });
       }
     });
+  })();
+
+  /* PROMO POPUP — празнична оферта, показва се при стигане до #services */
+  (function () {
+    const PROMO_END = new Date('2026-12-20T23:59:59+02:00'); // след тази дата прозорецът не се показва
+    const KEY = 'yft_promo_xmas2026_seen';
+    const pop = document.getElementById('promoPopup');
+    const target = document.getElementById('services');
+    if (!pop || !target) return;
+    if (new Date() > PROMO_END) { pop.remove(); return; }
+    let seen = false;
+    try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (seen) return;
+
+    let lastFocus = null;
+    function open() {
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      lastFocus = document.activeElement;
+      pop.classList.add('open');
+      pop.setAttribute('aria-hidden', 'false');
+      document.getElementById('promoClose').focus();
+      document.addEventListener('keydown', onKey);
+      if (window.gtag) gtag('event', 'view_promotion', { promotion_name: 'xmas2026_voucher_15' });
+    }
+    function close() {
+      pop.classList.remove('open');
+      pop.setAttribute('aria-hidden', 'true');
+      document.removeEventListener('keydown', onKey);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { // фокусът остава в прозореца
+        const f = pop.querySelectorAll('button, a[href]');
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+    document.getElementById('promoClose').addEventListener('click', close);
+    document.getElementById('promoLater').addEventListener('click', close);
+    pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+    document.getElementById('promoCta').addEventListener('click', function () {
+      if (window.gtag) gtag('event', 'select_promotion', { promotion_name: 'xmas2026_voucher_15' });
+    });
+
+    const io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) {
+        io.disconnect();
+        setTimeout(open, 600);
+      }
+    }, { threshold: 0.25 });
+    io.observe(target);
   })();
 
 </script>
