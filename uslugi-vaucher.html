@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ═══ SEO — заглавие, описание и снимка при споделяне (променят се тук) ═══ -->
-<title>Ваучер за подарък — разчитане на лице | YourFaceTalk</title>
-<meta name="description" content="Подарете разчитане на лице с Елина Божимирова — ваучер за базов анализ, задълбочен анализ или анализ за двойки. Електронен ваучер до 24 часа, валиден 6 месеца.">
+<title>Ваучер за подарък — разчитане на лице (Face Reading) | YourFaceTalk</title>
+<meta name="description" content="Нестандартен подарък: ваучер за разчитане на лице (Face Reading) с Елина Божимирова — базов, задълбочен анализ или за двойки. Електронен ваучер до 24 часа, валиден 6 месеца.">
+<meta name="keywords" content="ваучер за подарък, ваучер, подарък, нестандартен подарък, подарък за празниците, подарък за рожден ден, разчитане на лице, разчитане на лица, face reading, фейс рийдинг, физиогномика, себепознание, качества на личността, Варна">
 <link rel="canonical" href="https://yourfacetalk.com/uslugi-vaucher.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Елина Божимирова">
@@ -14,8 +15,8 @@
 <meta property="og:site_name" content="YourFaceTalk">
 <meta property="og:locale" content="bg_BG">
 <meta property="og:url" content="https://yourfacetalk.com/uslugi-vaucher.html">
-<meta property="og:title" content="Ваучер за подарък — разчитане на лице | YourFaceTalk">
-<meta property="og:description" content="Личен подарък, който се помни: ваучер за разчитане на лице с Елина Божимирова.">
+<meta property="og:title" content="Ваучер за подарък — разчитане на лице (Face Reading) | YourFaceTalk">
+<meta property="og:description" content="Нестандартен подарък, който се помни: ваучер за разчитане на лице с Елина Божимирова. Електронен до 24 часа, валиден 6 месеца.">
 <meta property="og:image" content="https://yourfacetalk.com/img/voucher.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -199,7 +200,9 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
 
   <!-- ЦЕНИ И ОТСТЪПКА: всяка карта има блок „ЦЕНА“ — надпис (discount-label), редовна цена (price-old, задраскана)
        и цена с отстъпка (vo-amount). За да махнете отстъпката: изтрийте редовете „discount-label“ и „price-old“
-       и върнете редовната цена във „vo-amount“. Същите цени има и във формата за поръчка по-долу и в uslugi-personalni.html. -->
+       и върнете редовната цена във „vo-amount“. Същите цени има и във формата за поръчка по-долу и в uslugi-personalni.html.
+       Цените са и в структурираните данни най-долу („offers“ — price и priceValidUntil): след отстъпката сложете там редовните цени
+       (35.00 / 54.00 / 90.00) и махнете priceValidUntil. Рекламният прозорец в index.html спира сам след 20.12.2026. -->
   <div class="vo-grid">
     <article class="vo-card reveal">
       <div class="vo-num">01</div>
@@ -452,7 +455,13 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
       "description": "Ваучер за лична среща с Елина Божимирова — базов анализ, задълбочен анализ или анализ за партньорски двойки. Електронен ваучер до 24 часа или физически ваучер по куриер, валиден 6 месеца. Срещата е онлайн през Zoom или на живо във Варна.",
       "url": "https://yourfacetalk.com/uslugi-vaucher.html",
       "provider": { "@type": "ProfessionalService", "@id": "https://yourfacetalk.com/#organization", "name": "YourFaceTalk", "url": "https://yourfacetalk.com/" },
-      "areaServed": { "@type": "Country", "name": "България" }
+      "areaServed": { "@type": "Country", "name": "България" },
+      "keywords": "ваучер за подарък, нестандартен подарък, подарък за празниците, разчитане на лице, face reading, фейс рийдинг, физиогномика, себепознание",
+      "offers": [
+        { "@type": "Offer", "name": "Ваучер — Базов анализ", "price": "29.75", "priceCurrency": "EUR", "priceValidUntil": "2026-12-20", "availability": "https://schema.org/InStock", "url": "https://yourfacetalk.com/uslugi-vaucher.html#order" },
+        { "@type": "Offer", "name": "Ваучер — Задълбочен анализ", "price": "45.90", "priceCurrency": "EUR", "priceValidUntil": "2026-12-20", "availability": "https://schema.org/InStock", "url": "https://yourfacetalk.com/uslugi-vaucher.html#order" },
+        { "@type": "Offer", "name": "Ваучер — Анализ за двойки", "price": "76.50", "priceCurrency": "EUR", "priceValidUntil": "2026-12-20", "availability": "https://schema.org/InStock", "url": "https://yourfacetalk.com/uslugi-vaucher.html#order" }
+      ]
     },
     {
       "@type": "FAQPage",
