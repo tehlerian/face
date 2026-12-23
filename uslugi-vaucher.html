@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202611152342">
+<link rel="stylesheet" href="styles.css?v=202612071629">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
 h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;color:var(--ink);margin-bottom:0.7rem}
@@ -198,11 +198,8 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
     <p>Всеки ваучер е за лична среща с Елина — онлайн през Zoom или на живо във Варна. Изберете формата, която подхожда на човека, когото искате да зарадвате.</p>
   </div>
 
-  <!-- ЦЕНИ И ОТСТЪПКА: всяка карта има блок „ЦЕНА“ — надпис (discount-label), редовна цена (price-old, задраскана)
-       и цена с отстъпка (vo-amount). За да махнете отстъпката: изтрийте редовете „discount-label“ и „price-old“
-       и върнете редовната цена във „vo-amount“. Същите цени има и във формата за поръчка по-долу и в uslugi-personalni.html.
-       Цените са и в структурираните данни най-долу („offers“ — price и priceValidUntil): след отстъпката сложете там редовните цени
-       (35.00 / 54.00 / 90.00) и махнете priceValidUntil. Рекламният прозорец в index.html спира сам след 20.12.2026. -->
+  <!-- ЦЕНИ: всяка карта има блок „ЦЕНА“ — цената е във „vo-amount“. Същите цени има и във формата за поръчка по-долу
+       и в uslugi-personalni.html. Как се слага отстъпка — в _tools/README.md. -->
   <div class="vo-grid">
     <article class="vo-card reveal">
       <div class="vo-num">01</div>
@@ -214,12 +211,10 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
         <li>Какво показва лицето за начина, по който човек мисли, действа и реагира</li>
         <li>Основната тема, която най-силно влияе на поведението в момента</li>
       </ul>
-      <!-- ЦЕНА (редовна 35 € · с отстъпка 15% = 29,75 €) -->
+      <!-- ЦЕНА -->
       <div class="vo-price">
-        <div class="discount-label">Специална отстъпка 15% до&nbsp;20.12.2026</div>
         <div class="price-row">
-          <del class="price-old" title="Редовна цена">35 €</del>
-          <span class="vo-amount">29,75 €</span>
+          <span class="vo-amount">35 €</span>
           <span class="vo-meta">30 минути</span>
         </div>
       </div>
@@ -238,12 +233,10 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
         <li>Как взема решения и реагира под натиск</li>
         <li>Разчитане на огледалните снимки</li>
       </ul>
-      <!-- ЦЕНА (редовна 54 € · с отстъпка 15% = 45,90 €) -->
+      <!-- ЦЕНА -->
       <div class="vo-price">
-        <div class="discount-label">Специална отстъпка 15% до&nbsp;20.12.2026</div>
         <div class="price-row">
-          <del class="price-old" title="Редовна цена">54 €</del>
-          <span class="vo-amount">45,90 €</span>
+          <span class="vo-amount">54 €</span>
           <span class="vo-meta">60 минути</span>
         </div>
       </div>
@@ -260,12 +253,10 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
         <li>Как се допълват и защо реагират различно в едни и същи ситуации</li>
         <li>Практични наблюдения за комуникацията помежду им</li>
       </ul>
-      <!-- ЦЕНА (редовна 90 € · с отстъпка 15% = 76,50 €) -->
+      <!-- ЦЕНА -->
       <div class="vo-price">
-        <div class="discount-label">Специална отстъпка 15% до&nbsp;20.12.2026</div>
         <div class="price-row">
-          <del class="price-old" title="Редовна цена">90 €</del>
-          <span class="vo-amount">76,50 €</span>
+          <span class="vo-amount">90 €</span>
           <span class="vo-meta">за двама</span>
         </div>
       </div>
@@ -369,16 +360,15 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
         </div>
         <div class="form-group"><label for="voPhone">Телефон</label><input type="tel" id="voPhone" name="phone" placeholder="+359 888 ..." autocomplete="tel"></div>
         <!-- ЦЕНИ ВЪВ ФОРМАТА — за всяка опция цената се пише на 3 места:
-               value="… (цена)"   → текстът, който пристига в имейла с поръчката
-               data-price="29.75" → число с точка, за статистиката в Google Analytics
-               <del>…</del><b>…</b> → редовната (задраскана) и новата цена, които клиентът вижда
-             Без отстъпка: махнете <del class="price-old">…</del>, надписа „discount-label“ и върнете редовната цена. -->
+               value="… (цена)" → текстът, който пристига в имейла с поръчката
+               data-price="35"  → числото, с точка вместо запетая (35.50), за статистиката в Google Analytics
+               <b>…</b>         → цената, която клиентът вижда -->
         <fieldset class="choice-group">
-          <legend class="choice-label">Ваучер <span class="discount-label">Специална отстъпка 15% до&nbsp;20.12.2026</span></legend>
+          <legend class="choice-label">Ваучер</legend>
           <div class="choice">
-            <label class="choice-opt"><input type="radio" id="vo1" name="voucher" value="Базов анализ – Първа среща с лицето ти (29,75 € с отстъпка 15%; редовна цена 35 €)" data-price="29.75" required><span>Базов анализ – Първа среща с лицето ти</span><span class="choice-price"><del class="price-old" title="Редовна цена">35 €</del><b>29,75 €</b></span></label>
-            <label class="choice-opt"><input type="radio" id="vo2" name="voucher" value="Разчитане на лице – задълбочен анализ (45,90 € с отстъпка 15%; редовна цена 54 €)" data-price="45.90"><span>Разчитане на лице – задълбочен анализ</span><span class="choice-price"><del class="price-old" title="Редовна цена">54 €</del><b>45,90 €</b></span></label>
-            <label class="choice-opt"><input type="radio" id="vo3" name="voucher" value="Разчитане на лица на партньорски двойки (76,50 € с отстъпка 15%; редовна цена 90 €)" data-price="76.50"><span>Разчитане на лица на партньорски двойки</span><span class="choice-price"><del class="price-old" title="Редовна цена">90 €</del><b>76,50 €</b></span></label>
+            <label class="choice-opt"><input type="radio" id="vo1" name="voucher" value="Базов анализ – Първа среща с лицето ти (35 €)" data-price="35" required><span>Базов анализ – Първа среща с лицето ти</span><span class="choice-price"><b>35 €</b></span></label>
+            <label class="choice-opt"><input type="radio" id="vo2" name="voucher" value="Разчитане на лице – задълбочен анализ (54 €)" data-price="54"><span>Разчитане на лице – задълбочен анализ</span><span class="choice-price"><b>54 €</b></span></label>
+            <label class="choice-opt"><input type="radio" id="vo3" name="voucher" value="Разчитане на лица на партньорски двойки (90 €)" data-price="90"><span>Разчитане на лица на партньорски двойки</span><span class="choice-price"><b>90 €</b></span></label>
           </div>
         </fieldset>
         <div class="form-group"><label for="voRecipient">Име на получателя</label><input type="text" id="voRecipient" name="recipient" placeholder="Името за ваучера" required></div>
@@ -458,9 +448,9 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
       "areaServed": { "@type": "Country", "name": "България" },
       "keywords": "ваучер за подарък, нестандартен подарък, подарък за празниците, разчитане на лице, face reading, фейс рийдинг, физиогномика, себепознание",
       "offers": [
-        { "@type": "Offer", "name": "Ваучер — Базов анализ", "price": "29.75", "priceCurrency": "EUR", "priceValidUntil": "2026-12-20", "availability": "https://schema.org/InStock", "url": "https://yourfacetalk.com/uslugi-vaucher.html#order" },
-        { "@type": "Offer", "name": "Ваучер — Задълбочен анализ", "price": "45.90", "priceCurrency": "EUR", "priceValidUntil": "2026-12-20", "availability": "https://schema.org/InStock", "url": "https://yourfacetalk.com/uslugi-vaucher.html#order" },
-        { "@type": "Offer", "name": "Ваучер — Анализ за двойки", "price": "76.50", "priceCurrency": "EUR", "priceValidUntil": "2026-12-20", "availability": "https://schema.org/InStock", "url": "https://yourfacetalk.com/uslugi-vaucher.html#order" }
+        { "@type": "Offer", "name": "Ваучер — Базов анализ", "availability": "https://schema.org/InStock", "url": "https://yourfacetalk.com/uslugi-vaucher.html#order" },
+        { "@type": "Offer", "name": "Ваучер — Задълбочен анализ", "availability": "https://schema.org/InStock", "url": "https://yourfacetalk.com/uslugi-vaucher.html#order" },
+        { "@type": "Offer", "name": "Ваучер — Анализ за двойки", "availability": "https://schema.org/InStock", "url": "https://yourfacetalk.com/uslugi-vaucher.html#order" }
       ]
     },
     {
