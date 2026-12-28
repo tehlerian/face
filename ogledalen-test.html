@@ -19,24 +19,6 @@
 <meta property="og:image" content="https://yourfacetalk.com/img/Hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '4501509529994070');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -219,6 +201,8 @@ src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
         <input type="text" id="leadName" placeholder="Твоето име (по избор)" autocomplete="name">
         <input type="email" id="leadEmail" placeholder="ti@email.com" autocomplete="email">
       </div>
+      <!-- Капан за ботове: хората не го виждат; ако е попълнен, имейлът не се изпраща -->
+      <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="lead-hp">Не попълвай това поле</label><input type="text" id="lead-hp" tabindex="-1" autocomplete="off"></div>
       <label class="consent"><input type="checkbox" id="leadConsent">
         <span>Съгласен/на съм да получавам имейли от YourFaceTalk. Мога да се отпиша по всяко време. (<a href="privacy-policy.html" target="_blank" rel="noopener">Политика за поверителност</a>)</span></label>
       <button class="btn btn-primary" id="leadSubmit">Свали изображението</button>
@@ -417,6 +401,7 @@ const LEAD_CONFIG = { endpoint: "https://formspree.io/f/xlgyzpvv" };
   const leadSubmit = document.getElementById('leadSubmit');
   const gateErr = document.getElementById('gateErr');
   let leadSent = false; // веднъж оставен имейл в тази сесия → следващите сваляния са директни
+  const leadOpenedAt = Date.now(); // за защитата от ботове при изпращането на имейла
 
   function doDownload(){
     const a = document.createElement('a');
@@ -438,8 +423,11 @@ const LEAD_CONFIG = { endpoint: "https://formspree.io/f/xlgyzpvv" };
     gateErr.textContent = '';
     if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { gateErr.textContent = 'Моля, въведи валиден имейл.'; return; }
     if (!consent) { gateErr.textContent = 'Моля, отбележи съгласието, за да продължиш.'; return; }
+    // Бот: попълнен капан или изпращане до 3 секунди след отваряне → изображението се сваля, но имейлът не се изпраща
+    const trap = document.getElementById('lead-hp');
+    const isBot = (trap && trap.value.trim() !== '') || Date.now() - leadOpenedAt < 3000;
     // изпрати лийда (fire-and-forget — потребителят не чака и не губи изображението при грешка)
-    fetch(LEAD_CONFIG.endpoint, {
+    if (!isBot) fetch(LEAD_CONFIG.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ name: name, email: email, test: 'Огледален тест', _subject: 'Лийд от Огледален тест — YourFaceTalk' })

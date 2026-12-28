@@ -24,29 +24,11 @@
 <meta property="og:image" content="https://yourfacetalk.com/img/Hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '4501509529994070');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-
 <!-- ═══ Бисквитки + Google Analytics — настройките са в consent.js ═══ -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" id="silktide-consent-manager-css" href="https://cdn.jsdelivr.net/gh/silktide/consent-manager@v2.0.0/silktide-consent-manager.css" integrity="sha384-IO1E/jCrQXyH5rwcI0SXP7OXw47JFqQNDQcKhbFvqnL2IunBxxwE2Ne5XyAmCqKs" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/gh/silktide/consent-manager@v2.0.0/silktide-consent-manager.js" integrity="sha384-j4NIMOecmtzMWe9GJADIIe5hTlHG63aiTQ/2XorW10RNyQJg+IU+xwFVDy45wBah" crossorigin="anonymous"></script>
-<script src="consent.js?v=202611160005"></script>
+<script src="consent.js?v=202612281551"></script>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -56,7 +38,7 @@ src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <!-- Preload hero (LCP) — responsive WebP -->
 <link rel="preload" as="image" href="img/opt/hero-1920.webp" imagesrcset="img/opt/hero-1280.webp 1280w, img/opt/hero-1920.webp 1920w, img/opt/hero-2560.webp 2560w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=202612071629">
+<link rel="stylesheet" href="styles.css?v=202612281728">
 <!-- Редуване на фона на секциите само за началната страница (светъл / бежов).
      При разместване на секции — сменете тук var(--bg) и var(--bg2), за да се редуват пак. -->
 <style>
@@ -589,6 +571,8 @@ src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
     <div class="reveal">
       <form id="contactForm" action="https://formspree.io/f/xaqajaoz" method="POST" onsubmit="handleFormSubmit(event)">
         <input type="hidden" name="_subject" value="Ново запитване от YourFaceTalk.com">
+        <!-- Капан за ботове: хората не го виждат; ако е попълнен, запитването не се изпраща -->
+        <div class="nl-trap" aria-hidden="true"><label for="cfWebsite">Не попълвай това поле</label><input type="text" id="cfWebsite" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <div class="form-row">
           <div class="form-group"><label>Вашето име</label><input type="text" name="name" placeholder="Иван Иванов" required></div>
           <div class="form-group"><label>Имейл</label><input type="email" name="email" placeholder="ivan@company.com" required></div>
@@ -599,6 +583,10 @@ src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
           <select name="service"><option value="">Изберете услуга...</option><option>Персонален анализ</option><option>Специален повод</option><option>Търговско обучение</option><option>Уъркшоп за екип</option><option>Ваучер за подарък</option></select>
         </div>
         <div class="form-group"><label>Съобщение</label><textarea name="message" placeholder="Разкажете ни повече за вашите нужди..."></textarea></div>
+        <div class="nl-consent">
+          <input type="checkbox" id="cfConsent" name="privacy_policy" value="Прочетена и приета" required>
+          <label for="cfConsent">Прочетох и приемам <a href="privacy-policy.html" target="_blank" rel="noopener">Политиката за поверителност</a>.</label>
+        </div>
         <button type="submit" class="btn-primary" id="submitBtn">Изпрати запитване</button>
         <div id="formSuccess" style="display:none;margin-top:1.2rem;padding:1rem 1.4rem;background:rgba(31,61,56,0.08);border-left:2px solid #1f3d38;font-size:0.92rem;color:#1f3d38">
           ✓ Благодарим! Ще се свържем с вас в рамките на 24 часа.
@@ -624,6 +612,8 @@ src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
     <form id="feedbackForm" action="https://formspree.io/f/xaqajaoz" method="POST" onsubmit="handleFeedbackSubmit(event)">
       <input type="hidden" name="_subject" value="⭐ Обратна връзка от YourFaceTalk.com">
       <input type="hidden" name="formType" value="Обратна връзка">
+      <!-- Капан за ботове: хората не го виждат; ако е попълнен, отзивът не се изпраща -->
+      <div class="nl-trap" aria-hidden="true"><label for="fbWebsite">Не попълвай това поле</label><input type="text" id="fbWebsite" name="_gotcha" tabindex="-1" autocomplete="off"></div>
       <div class="form-group" style="text-align:center">
         <label>Вашата оценка</label>
         <div class="stars" role="radiogroup" aria-label="Оценка от 1 до 5 звезди">
@@ -638,6 +628,10 @@ src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
       <div class="form-row">
         <div class="form-group"><label>Вашето име</label><input type="text" name="name" placeholder="Иван Иванов" required></div>
         <div class="form-group"><label>Имейл</label><input type="email" name="email" placeholder="ivan@email.com" required></div>
+      </div>
+      <div class="nl-consent">
+        <input type="checkbox" id="fbConsent" name="privacy_policy" value="Прочетена и приета" required>
+        <label for="fbConsent">Прочетох и приемам <a href="privacy-policy.html" target="_blank" rel="noopener">Политиката за поверителност</a>.</label>
       </div>
       <button type="submit" class="btn-primary" id="feedbackBtn">Изпрати отзив</button>
       <div id="feedbackSuccess" style="display:none;margin-top:1.2rem;padding:1rem 1.4rem;background:rgba(31,61,56,0.08);border-left:2px solid #1f3d38;font-size:0.92rem;color:#1f3d38">
@@ -781,7 +775,7 @@ src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
         { "@type": "Question", "name": "Каква е разликата между физиогномика и разчитане на лица?", "acceptedAnswer": { "@type": "Answer", "text": "Физиогномика е историческото название на учението за връзката между чертите на лицето и характера — традиция, позната от древна Гърция, Индия и Китай. Разчитането на лица е съвременното ѝ практическо приложение. В YourFaceTalk Елина Божимирова работи със западната и китайската школа и е сертифицирана като Face Reader от Psychosomatic Therapy College, Австралия." } },
         { "@type": "Question", "name": "Какво може да се разбере за характера по лицето?", "acceptedAnswer": { "@type": "Answer", "text": "Силните страни и естествените умения на човека, стилът му на общуване, начинът, по който взема решения, реакциите му под напрежение и темата, която е най-актуална за него в момента. Разчитането описва тенденции и модели на поведение — не предсказва бъдещето." } },
         { "@type": "Question", "name": "Гадаене ли е разчитането на лица?", "acceptedAnswer": { "@type": "Answer", "text": "Не. Разчитането на лица е метод за разпознаване на устойчиви модели на поведение — без предсказания и без „езотерика“. То не е медицинска или психологическа диагноза и не замества работата със специалист; това е инструмент за себепознание и за по-добро разбиране на хората около нас." } },
-        { "@type": "Question", "name": "Как протича персоналният анализ?", "acceptedAnswer": { "@type": "Answer", "text": "Изпращате няколко снимки на лицето си преди срещата. Самата среща е онлайн през Zoom или на живо във Варна и продължава от 30 до 90 минути според избрания формат. При задълбочения анализ се разглежда всяка зона на лицето, а по желание получавате и писмен доклад." } },
+        { "@type": "Question", "name": "Как протича персоналният анализ?", "acceptedAnswer": { "@type": "Answer", "text": "Изпращате няколко снимки на лицето си преди срещата. Самата среща е онлайн през Zoom или на живо във Варна и продължава от 30 до 90 минути според избрания формат. При задълбочения анализ се разглежда всяка зона на лицето, а по желание получавате и писмен доклад. Вижте форматите на персоналния анализ: https://yourfacetalk.com/uslugi-personalni.html" } },
         { "@type": "Question", "name": "Мога ли да направя анализ онлайн, ако не живея във Варна?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Срещите се провеждат онлайн през Zoom, независимо къде се намирате, а на живо — във Варна." } },
         { "@type": "Question", "name": "Колко струва разчитането на лице?", "acceptedAnswer": { "@type": "Answer", "text": "Цената зависи от формата — базов анализ (30 минути), задълбочен анализ (60 минути), анализ с писмен доклад (90 минути) или анализ за двойки. Актуалните цени са на страницата „Персонални анализи“: https://yourfacetalk.com/uslugi-personalni.html" } },
         { "@type": "Question", "name": "Предлагате ли разчитане на лица за събития и обучения за екипи?", "acceptedAnswer": { "@type": "Answer", "text": "Да. За празници и лични събития Елина прави кратки разчитания на гостите — вижте „Специални поводи“. За търговци и малки екипи провежда търговски обучения. И двете са за групи до 12 души, след запитване." } },
@@ -794,7 +788,7 @@ src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
 }
 </script>
 
-<script src="app.js?v=202611160001"></script>
+<script src="app.js?v=202612281608"></script>
 <script>
   // ── Page-specific JS (index) ──
 
@@ -835,6 +829,14 @@ src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
     }, {passive: true});
   })();
 
+  // Защита от ботове за формите за контакт и отзив: попълнен капан (_gotcha) или изпращане
+  // до 3 секунди след отваряне на страницата → показва „успех“, без да изпраща нищо
+  const contactFormsOpenedAt = Date.now();
+  function isBotSubmit(form) {
+    const trap = form.querySelector('input[name="_gotcha"]');
+    return (trap && trap.value.trim() !== '') || Date.now() - contactFormsOpenedAt < 3000;
+  }
+
   // Contact form submit
   async function handleFormSubmit(e) {
     e.preventDefault();
@@ -843,6 +845,7 @@ src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
     const error = document.getElementById('formError');
     success.style.display = 'none';
     error.style.display = 'none';
+    if (isBotSubmit(e.target)) { success.style.display = 'block'; e.target.reset(); return; }
     btn.textContent = 'Изпращане...';
     btn.disabled = true;
     const fd = new FormData(e.target);
@@ -869,6 +872,7 @@ src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
     const error = document.getElementById('feedbackError');
     success.style.display = 'none';
     error.style.display = 'none';
+    if (isBotSubmit(e.target)) { success.style.display = 'block'; e.target.reset(); return; }
     btn.textContent = 'Изпращане...';
     btn.disabled = true;
     const fd = new FormData(e.target);

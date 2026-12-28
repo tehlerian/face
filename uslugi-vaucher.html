@@ -20,36 +20,18 @@
 <meta property="og:image" content="https://yourfacetalk.com/img/voucher.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '4501509529994070');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=4501509529994070&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-
 <!-- ═══ Бисквитки + Google Analytics — настройките са в consent.js ═══ -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" id="silktide-consent-manager-css" href="https://cdn.jsdelivr.net/gh/silktide/consent-manager@v2.0.0/silktide-consent-manager.css" integrity="sha384-IO1E/jCrQXyH5rwcI0SXP7OXw47JFqQNDQcKhbFvqnL2IunBxxwE2Ne5XyAmCqKs" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/gh/silktide/consent-manager@v2.0.0/silktide-consent-manager.js" integrity="sha384-j4NIMOecmtzMWe9GJADIIe5hTlHG63aiTQ/2XorW10RNyQJg+IU+xwFVDy45wBah" crossorigin="anonymous"></script>
-<script src="consent.js?v=202611160005"></script>
+<script src="consent.js?v=202612281551"></script>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612071629">
+<link rel="stylesheet" href="styles.css?v=202612281728">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
 h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;color:var(--ink);margin-bottom:0.7rem}
@@ -133,6 +115,8 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
 #orderSuccess {background:rgba(184,137,46,0.15);border:1px solid rgba(184,137,46,0.3);color:var(--gold-rich)}
 #orderError {background:rgba(200,80,80,0.1);border:1px solid rgba(200,80,80,0.3);color:#e08080}
 #orderError a {color:var(--gold-rich)}
+.order-form .nl-consent {color:rgba(250,248,244,0.68)}
+.order-form .nl-consent a {color:var(--gold-rich)}
 @media (max-width:1100px) {
   .hero-inner,.order-inner {grid-template-columns:1fr;gap:3rem}
   .hero-img-col {max-width:560px}
@@ -372,6 +356,8 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
     <div class="order-form on-dark reveal">
       <form id="voucherForm" action="https://formspree.io/f/xaqajaoz" method="POST">
         <input type="hidden" name="_subject" value="Поръчка: Ваучер за подарък">
+        <!-- Капан за ботове: хората не го виждат; ако е попълнен, поръчката не се изпраща -->
+        <div class="nl-trap" aria-hidden="true"><label for="voWebsite">Не попълвай това поле</label><input type="text" id="voWebsite" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <div class="form-row">
           <div class="form-group"><label for="voName">Вашето име</label><input type="text" id="voName" name="name" placeholder="Иван Иванов" autocomplete="name" required></div>
           <div class="form-group"><label for="voEmail">Имейл</label><input type="email" id="voEmail" name="email" placeholder="ivan@email.com" autocomplete="email" required></div>
@@ -400,6 +386,10 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
         <div class="form-group" id="deliveryField" hidden><label for="voAddress">Адрес за доставка</label><input type="text" id="voAddress" name="address" placeholder="Град, адрес или офис на куриер" autocomplete="street-address"></div>
         <div class="form-group"><label for="voDate">Дата за изписване на ваучера</label><input type="date" id="voDate" name="voucher_date"></div>
         <div class="form-group"><label for="voMessage">Лично послание (по желание)</label><textarea id="voMessage" name="message" placeholder="Например: „Честит рожден ден! Време е за среща със себе си.“"></textarea></div>
+        <div class="nl-consent">
+          <input type="checkbox" id="voConsent" name="privacy_policy" value="Прочетена и приета" required>
+          <label for="voConsent">Прочетох и приемам <a href="privacy-policy.html" target="_blank" rel="noopener">Политиката за поверителност</a>.</label>
+        </div>
         <button type="submit" class="btn-primary" id="orderBtn">Поръчай ваучер</button>
         <div id="orderSuccess" role="status">✓ Благодарим! Получихме поръчката и ще се свържем с вас до 24 часа.</div>
         <div id="orderError" role="alert">Нещо се обърка. Пишете на <a href="mailto:yourfacetalk@gmail.com">yourfacetalk@gmail.com</a></div>
@@ -485,7 +475,7 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
 }
 </script>
 
-<script src="app.js?v=202611160001"></script>
+<script src="app.js?v=202612281608"></script>
 <script>
 (function () {
   var form = document.getElementById('voucherForm');
@@ -493,6 +483,7 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
   var addrField = document.getElementById('deliveryField');
   var addrInput = document.getElementById('voAddress');
   var physical = document.getElementById('fmtPhysical');
+  var openedAt = Date.now();
 
   // „Избери този ваучер“ отбелязва съответната опция във формата за поръчка
   document.querySelectorAll('[data-voucher]').forEach(function (a) {
@@ -516,6 +507,14 @@ h3 {font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:400;col
     var er = document.getElementById('orderError');
     ok.style.display = 'none';
     er.style.display = 'none';
+    // Бот: попълнен капан или изпращане до 3 секунди след отваряне → „успех“ без реално изпращане
+    var trap = form.querySelector('input[name="_gotcha"]');
+    if ((trap && trap.value.trim() !== '') || Date.now() - openedAt < 3000) {
+      ok.style.display = 'block';
+      form.reset();
+      syncDelivery();
+      return;
+    }
     btn.textContent = 'Изпращане...';
     btn.disabled = true;
     var fd = new FormData(form);
