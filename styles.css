@@ -490,6 +490,8 @@
   .inq-hl svg{width:16px;height:16px;stroke:var(--gold-rich);fill:none;stroke-width:2;flex-shrink:0}
   .inquiry-form{background:rgba(250,248,244,0.05);border:1px solid rgba(250,248,244,0.12);padding:2.5rem}
   .inquiry-form .form-group label{color:rgba(250,248,244,0.68)}
+  .inquiry-form .nl-consent{color:rgba(250,248,244,0.68)}
+  .inquiry-form .nl-consent a{color:var(--gold-rich)}
   .inquiry-form .btn-primary{width:100%;text-align:center;margin-top:0.4rem}
   .form-msg{display:none;margin-top:1rem;padding:1rem;font-size:0.9rem;line-height:1.6}
   .form-msg.ok{background:rgba(184,137,46,0.15);border:1px solid rgba(184,137,46,0.3);color:var(--gold-rich)}

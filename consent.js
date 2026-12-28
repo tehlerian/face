@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   consent.js — БИСКВИТКИ + GOOGLE ANALYTICS (общо за всички страници)
+   consent.js — БИСКВИТКИ + GOOGLE ANALYTICS + META PIXEL (общо за всички страници)
 
    Този файл се зарежда от всяка страница веднага след
    библиотеката на Silktide Consent Manager:
@@ -7,16 +7,20 @@
      <script src="…/silktide-consent-manager.js"></script>
      <script src="consent.js"></script>
 
-   ★ Всичко за банера с бисквитки и за Google Analytics се
-     променя САМО ТУК — не е нужно да се пипа всяка страница.
+   ★ Всичко за банера с бисквитки, Google Analytics и Meta Pixel
+     се променя САМО ТУК — не е нужно да се пипа всяка страница.
+     Кодът на Meta Pixel НЕ се слага в страниците: оттук той се
+     зарежда само след съгласие за „Маркетингови“ бисквитки.
 
    Какво може да се смени:
      • GA_ID            — номерът на Google Analytics 4
+     • META_PIXEL_ID    — номерът на Meta Pixel (рекламите във Facebook и Instagram)
      • COOKIE_COLORS    — цветовете на банера
      • COOKIE_TEXTS     — текстовете на банера и настройките
 ═══════════════════════════════════════════════════════════ */
 
 var GA_ID = 'G-J3RM10J6K9';
+var META_PIXEL_ID = '4501509529994070';
 
 var COOKIE_COLORS = {
   primaryColor:            '#B8892E',
@@ -31,10 +35,10 @@ var COOKIE_TEXTS = {
   essentialLabel:  'Задължителни',
   essentialDesc:   '<p>Задължителни бисквитки</p>',
   analyticsLabel:  'Аналитични',
-  analyticsDesc:   '<p>Аналитични бисквитки</p>',
+  analyticsDesc:   '<p>Google Analytics: показва ни кои страници се четат. Без вашето съгласие работи без бисквитки.</p>',
   marketingLabel:  'Маркетингови',
-  marketingDesc:   '<p>Бисквитки за маркетингово измерване</p>',
-  promptText:      '<p>Бисквитките се използват единствено за анализ на потребителското изживяване и предоставяне на персонализирано съдържание</p>',
+  marketingDesc:   '<p>Meta Pixel: измерва рекламите ни във Facebook и Instagram и ни позволява да ги показваме на хора, посетили сайта. Зарежда се само ако го разрешите.</p>',
+  promptText:      '<p>С ваше съгласие използваме бисквитки, за да виждаме кои страници се четат, да измерваме рекламите си във Facebook и Instagram и да ги показваме на хора, посетили сайта. Подробности има в <a href="/privacy-policy.html">Политиката за поверителност</a>.</p>',
   acceptAll:       'Приеми',
   acceptAllAria:   'Приеми бисквитки',
   reject:          'Откажи',
@@ -51,10 +55,10 @@ var COOKIE_TEXTS_EN = {
   essentialLabel:  'Essential',
   essentialDesc:   '<p>Essential cookies</p>',
   analyticsLabel:  'Analytics',
-  analyticsDesc:   '<p>Analytics cookies</p>',
+  analyticsDesc:   '<p>Google Analytics: shows us which pages people read. Without your consent it works without cookies.</p>',
   marketingLabel:  'Marketing',
-  marketingDesc:   '<p>Cookies for marketing measurement</p>',
-  promptText:      '<p>Cookies are used only to analyse how the site is used and to provide personalised content</p>',
+  marketingDesc:   '<p>Meta Pixel: measures our Facebook and Instagram ads and lets us show them to people who have visited the site. It loads only if you allow it.</p>',
+  promptText:      '<p>With your consent we use cookies to see which pages people read, to measure our Facebook and Instagram ads and to show them to people who have visited the site. Details are in our <a href="/privacy-policy.html">Privacy Policy</a> (in Bulgarian).</p>',
   acceptAll:       'Accept',
   acceptAllAria:   'Accept cookies',
   reject:          'Decline',
@@ -110,7 +114,25 @@ function gtag() { dataLayer.push(arguments); }
   document.head.appendChild(style);
 })();
 
-/* 3. Silktide Consent Manager — банерът с бисквитки */
+/* 3. Meta Pixel — зарежда се само след съгласие за „Маркетингови“: при
+      натискане в банера или при следващо посещение, ако съгласието вече е
+      дадено (onAccept в т. 4). При оттегляне спира да изпраща данни. */
+function loadMetaPixel() {
+  if (window.fbq) { fbq('consent', 'grant'); return; }
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return; n = f.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+    };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+    n.queue = []; t = b.createElement(e); t.async = !0;
+    t.src = v; s = b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t, s);
+  }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+}
+
+/* 4. Silktide Consent Manager — банерът с бисквитки */
 (function () {
   if (!window.silktideConsentManager) return;
   var T = /^en/i.test(document.documentElement.lang || '') ? COOKIE_TEXTS_EN : COOKIE_TEXTS;
@@ -130,21 +152,19 @@ function gtag() { dataLayer.push(arguments); }
         label: T.analyticsLabel,
         description: T.analyticsDesc,
         defaultValue: false,
-        gtag: 'analytics_storage',
-        scripts: [
-          { url: 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID, load: 'async' }
-        ],
-        onAccept: function () {
-          gtag('js', new Date());
-          gtag('config', GA_ID);
-        }
+        /* само включва бисквитките; самият Google Analytics се зарежда винаги (т. 5) */
+        gtag: 'analytics_storage'
       },
       {
         id: 'marketing',
         label: T.marketingLabel,
         description: T.marketingDesc,
         defaultValue: false,
-        gtag: ['ad_storage', 'ad_user_data', 'ad_personalization']
+        gtag: ['ad_storage', 'ad_user_data', 'ad_personalization'],
+        onAccept: loadMetaPixel,
+        onReject: function () {
+          if (window.fbq) fbq('consent', 'revoke');
+        }
       }
     ],
     text: {
@@ -169,8 +189,9 @@ function gtag() { dataLayer.push(arguments); }
   });
 })();
 
-/* 4. Google Analytics 4 — зарежда се асинхронно; докато няма съгласие,
-      работи в режим без бисквитки (Consent Mode v2). */
+/* 5. Google Analytics 4 — зарежда се при всяко посещение; докато няма съгласие
+      за „Аналитични“, работи без бисквитки (Consent Mode v2). Съгласието само
+      включва бисквитките, затова GA не се зарежда втори път. */
 (function () {
   var s = document.createElement('script');
   s.async = true;

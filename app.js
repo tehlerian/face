@@ -90,6 +90,7 @@
    Работи за всяка форма с атрибут data-inquiry-form="име":
 
      <form action="https://formspree.io/f/…" method="POST" data-inquiry-form="special-occasion">
+       <div class="nl-trap" aria-hidden="true"><label for="…">Не попълвай това поле</label><input type="text" id="…" name="_gotcha" tabindex="-1" autocomplete="off"></div>
        … полета (name и email са задължителни имена) …
        <button type="submit" class="btn-primary">Изпрати запитване</button>
        <div class="form-msg ok">✓ Благодарим! …</div>
@@ -99,8 +100,13 @@
    Изпраща запитването през Formspree, показва съобщение за успех/грешка,
    пуска авто-отговора до клиента (виж по-долу) и отчита събитие
    "generate_lead" в Google Analytics с името от data-inquiry-form.
+
+   Защита от ботове: ако скритото поле _gotcha е попълнено или формата е
+   изпратена до 3 секунди след отваряне на страницата, показва „успех“,
+   без да изпраща нищо (нито запитване, нито авто-отговор).
 ═══════════════════════════════════════════════════════════ */
 (function () {
+  var formsOpenedAt = Date.now();
   document.querySelectorAll('form[data-inquiry-form]').forEach(function (form) {
     var btn = form.querySelector('button[type="submit"]');
     var ok = form.querySelector('.form-msg.ok');
@@ -110,6 +116,12 @@
       e.preventDefault();
       if (ok) ok.classList.remove('show');
       if (err) err.classList.remove('show');
+      var trap = form.querySelector('input[name="_gotcha"]');
+      if ((trap && trap.value.trim() !== '') || Date.now() - formsOpenedAt < 3000) {
+        if (ok) ok.classList.add('show');
+        form.reset();
+        return;
+      }
       if (btn) { btn.disabled = true; btn.textContent = 'Изпращане...'; }
       var fd = new FormData(form);
       var name = (fd.get('name') || '').toString().trim();
